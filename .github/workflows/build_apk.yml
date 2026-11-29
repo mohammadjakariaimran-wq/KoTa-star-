@@ -12,6 +12,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Auto-unzip KOTA Star ZIP if present
+        run: |
+          if ls KOTA_Star_Android_APK*.zip 1> /dev/null 2>&1; then
+            unzip -o KOTA_Star_Android_APK*.zip
+          fi
+          ls -la
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
